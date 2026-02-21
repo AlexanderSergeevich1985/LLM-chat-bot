@@ -1,0 +1,2578 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: LLM Копирайтинг
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.7.8@6a3c5af18834ba94befb8085f66c0d5f0dac117feffd35488e90392cac99028d
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.8@aae2be0913b8c6f0b80cff58e08d7a8b4c214569b41778413fcaea204561ff16
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/supabase:0.1.0@6bdd6f533a5ba5c236c5a3d08a8483176f6d9a749b33181bde6aee1f4b30706e
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables:
+  - description: ''
+    id: 45075879-4609-4f96-be9a-36750c05c767
+    name: test_resp
+    selector:
+    - conversation
+    - test_resp
+    value: 'Спасибо за подробный отзыв — нам очень приятно, что девайс пришёл быстро,
+      собран добротно и работает шустро, а меню оказалось понятным. Жаль слышать про
+      помятую коробку — хорошо, что внутри всё целое.
+
+
+      Сожалеем о неудобстве с отсутствием зарядного блока: сейчас многие производители
+      действительно кладут в комплект только кабель, и это огорчает покупателей. Если
+      хотите, подскажите модель устройства — поможем подобрать подходящий блок питания
+      или дадим рекомендации по параметрам (напряжение/мощность), чтобы заряд был
+      безопасным и быстрым.
+
+
+      Спасибо за рекомендацию и тёплые слова — будем рады помочь при необходимости!'
+    value_type: string
+  - description: ''
+    id: c194eac2-f452-4b23-a89d-7a34e5ccf9f5
+    name: json_test
+    selector:
+    - conversation
+    - json_test
+    value:
+    - data:
+      - appraisal: 1
+        created_at: '2026-02-21T01:43:06.750533+00:00'
+        id: 17
+        is_processed: false
+        owner: 1de396fd-7075-4f82-9fbb-e077a870352a
+        review_text: 'Заказал неделю назад, приехало быстро. Коробка была чуть помята
+          с угла, но внутри всё целое. Сам девайс собран добротно, пластик не скрипит.
+          Из плюсов: работает шустро, меню понятное. Из минусов: в комплекте нет зарядного
+          блока, только провод (сейчас везде так, но всё равно обидно). В целом, за
+          свои деньги вариант отличный, рекомендую'
+    value_type: array[object]
+  - description: ''
+    id: 9a7b2f8e-b31e-443a-8ded-442f5ad398e8
+    name: last_llm_grade
+    selector:
+    - conversation
+    - last_llm_grade
+    value: 0
+    value_type: integer
+  - description: ''
+    id: 0ab61ffd-acea-4ec5-817d-53bca97ce43c
+    name: ref_id
+    selector:
+    - conversation
+    - ref_id
+    value: 17
+    value_type: integer
+  - description: используется для фиксации обсуждения в чате
+    id: 5b917ecb-33df-48e8-99c5-3b085e6e5b4e
+    name: is_waiting_review
+    selector:
+    - conversation
+    - is_waiting_review
+    value: 0
+    value_type: integer
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1771532873743-source-1771543645525-target
+      selected: false
+      source: '1771532873743'
+      sourceHandle: source
+      target: '1771543645525'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: answer
+        targetType: tool
+      id: 1771512057715-source-1771532873743-target
+      selected: false
+      source: '1771512057715'
+      sourceHandle: source
+      target: '1771532873743'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: answer
+        targetType: assigner
+      id: 1771540308102-source-1771512554213-target
+      selected: false
+      source: '1771540308102'
+      sourceHandle: source
+      target: '1771512554213'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1771545413278-source-1771540308102-target
+      selected: false
+      source: '1771545413278'
+      sourceHandle: source
+      target: '1771540308102'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1771582118606-source-1771584432490-target
+      selected: false
+      source: '1771582118606'
+      sourceHandle: source
+      target: '1771584432490'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: answer
+      id: 1771584432490-source-1771585969164-target
+      selected: false
+      source: '1771584432490'
+      sourceHandle: source
+      target: '1771585969164'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1771582118606-source-1771585068690-target
+      selected: false
+      source: '1771582118606'
+      sourceHandle: source
+      target: '1771585068690'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: assigner
+      id: 1771585068690-source-1771584513336-target
+      selected: false
+      source: '1771585068690'
+      sourceHandle: source
+      target: '1771584513336'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 1771585068690-fail-branch-1771587264837-target
+      selected: false
+      source: '1771585068690'
+      sourceHandle: fail-branch
+      target: '1771587264837'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1771500490172-source-1771587459825-target
+      selected: false
+      source: '1771500490172'
+      sourceHandle: source
+      target: '1771587459825'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1771587459825-true-1771587845677-target
+      selected: false
+      source: '1771587459825'
+      sourceHandle: 'true'
+      target: '1771587845677'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1771587845677-true-1771582118606-target
+      selected: false
+      source: '1771587845677'
+      sourceHandle: 'true'
+      target: '1771582118606'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1771588411124-source-1771588601569-target
+      selected: false
+      source: '1771588411124'
+      sourceHandle: source
+      target: '1771588601569'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1771588411124-fail-branch-1771588646842-target
+      selected: false
+      source: '1771588411124'
+      sourceHandle: fail-branch
+      target: '1771588646842'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 1771590062488-source-1771590117494-target
+      selected: false
+      source: '1771590062488'
+      sourceHandle: source
+      target: '1771590117494'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1771543645525-source-1771545413278-target
+      selected: false
+      source: '1771543645525'
+      sourceHandle: source
+      target: '1771545413278'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1771545413278-fail-branch-1771590062488-target
+      selected: false
+      source: '1771545413278'
+      sourceHandle: fail-branch
+      target: '1771590062488'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: answer
+        targetType: assigner
+      id: 1771590117494-source-1771512554213-target
+      selected: false
+      source: '1771590117494'
+      sourceHandle: source
+      target: '1771512554213'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1771591884618-source-17715921116970-target
+      source: '1771591884618'
+      sourceHandle: source
+      target: '17715921116970'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1771591884618-fail-branch-17715921339240-target
+      source: '1771591884618'
+      sourceHandle: fail-branch
+      target: '17715921339240'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1771592545218-source-1771591884618-target
+      source: '1771592545218'
+      sourceHandle: source
+      target: '1771591884618'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1771532873743-source-17716074906270-target
+      source: '1771532873743'
+      sourceHandle: source
+      target: '17716074906270'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: assigner
+      id: 17716074906270-source-1771512554213-target
+      source: '17716074906270'
+      sourceHandle: source
+      target: '1771512554213'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1771587459825-dcf7cc6f-e02b-4349-979d-f7ab7468ac8a-1771588411124-target
+      source: '1771587459825'
+      sourceHandle: dcf7cc6f-e02b-4349-979d-f7ab7468ac8a
+      target: '1771588411124'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1771587459825-1b7ef329-4ba3-46ae-9fed-c97ed14b8bac-1771592545218-target
+      source: '1771587459825'
+      sourceHandle: 1b7ef329-4ba3-46ae-9fed-c97ed14b8bac
+      target: '1771592545218'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1771587845677-4aee4ec3-bafc-45ed-b6b6-a24b65c53f93-1771512057715-target
+      source: '1771587845677'
+      sourceHandle: 4aee4ec3-bafc-45ed-b6b6-a24b65c53f93
+      target: '1771512057715'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1771587845677-ba531af3-b037-4ca8-a78f-3b45df2d3f73-1771610176095-target
+      source: '1771587845677'
+      sourceHandle: ba531af3-b037-4ca8-a78f-3b45df2d3f73
+      target: '1771610176095'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: answer
+        targetType: assigner
+      id: 1771610176095-source-1771610683564-target
+      source: '1771610176095'
+      sourceHandle: source
+      target: '1771610683564'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771620445068'
+        sourceType: loop-start
+        targetType: llm
+      id: 1771620445068start-source-1771621188233-target
+      selected: false
+      source: 1771620445068start
+      sourceHandle: source
+      target: '1771621188233'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: loop
+      id: 1771523079390-source-1771620445068-target
+      selected: false
+      source: '1771523079390'
+      sourceHandle: source
+      target: '1771620445068'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771620445068'
+        sourceType: llm
+        targetType: llm
+      id: 1771621188233-source-1771621467437-target
+      selected: false
+      source: '1771621188233'
+      sourceHandle: source
+      target: '1771621467437'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771620445068'
+        sourceType: loop-start
+        targetType: llm
+      id: 1771620445068start-source-1771621467437-target
+      selected: false
+      source: 1771620445068start
+      sourceHandle: source
+      target: '1771621467437'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771620445068'
+        sourceType: llm
+        targetType: code
+      id: 1771621467437-source-1771621806395-target
+      selected: false
+      source: '1771621467437'
+      sourceHandle: source
+      target: '1771621806395'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771620445068'
+        sourceType: code
+        targetType: if-else
+      id: 1771621806395-source-1771626594758-target
+      selected: false
+      source: '1771621806395'
+      sourceHandle: source
+      target: '1771626594758'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771620445068'
+        sourceType: if-else
+        targetType: assigner
+      id: 1771626594758-true-1771626603571-target
+      selected: false
+      source: '1771626594758'
+      sourceHandle: 'true'
+      target: '1771626603571'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: 1771579038180-source-1771629145084-target
+      selected: false
+      source: '1771579038180'
+      sourceHandle: source
+      target: '1771629145084'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1771587459825-56f24de8-7090-4f58-8501-ba0ab50f5660-1771631196224-target
+      source: '1771587459825'
+      sourceHandle: 56f24de8-7090-4f58-8501-ba0ab50f5660
+      target: '1771631196224'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1771631196224-source-1771631636468-target
+      source: '1771631196224'
+      sourceHandle: source
+      target: '1771631636468'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1771631636468-source-1771629376900-target
+      source: '1771631636468'
+      sourceHandle: source
+      target: '1771629376900'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1771631196224-fail-branch-1771631636468-target
+      source: '1771631196224'
+      sourceHandle: fail-branch
+      target: '1771631636468'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1771629376900-source-1771638767582-target
+      source: '1771629376900'
+      sourceHandle: source
+      target: '1771638767582'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: assigner
+      id: 1771638767582-source-1771639397037-target
+      source: '1771638767582'
+      sourceHandle: source
+      target: '1771639397037'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: knowledge-retrieval
+      id: 1771639397037-source-1771523079390-target
+      source: '1771639397037'
+      sourceHandle: source
+      target: '1771523079390'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: code
+      id: 1771620445068-source-1771640426966-target
+      source: '1771620445068'
+      sourceHandle: source
+      target: '1771640426966'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1771640426966-source-1771579038180-target
+      source: '1771640426966'
+      sourceHandle: source
+      target: '1771579038180'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: answer
+        targetType: assigner
+      id: 1771629145084-source-1771664686274-target
+      source: '1771629145084'
+      sourceHandle: source
+      target: '1771664686274'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: answer
+        targetType: assigner
+      id: 1771588646842-source-1771664721284-target
+      source: '1771588646842'
+      sourceHandle: source
+      target: '1771664721284'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: answer
+        targetType: assigner
+      id: 17715921339240-source-1771664771511-target
+      source: '17715921339240'
+      sourceHandle: source
+      target: '1771664771511'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: Начало
+        type: start
+        variables: []
+      height: 72
+      id: '1771500490172'
+      position:
+        x: -2022.078662114754
+        y: 342.41505971964415
+      positionAbsolute:
+        x: -2022.078662114754
+        y: 342.41505971964415
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 'Пожалуйста оцените отклик на предоставленный отзыв:     '
+        selected: false
+        title: Ответ evalution
+        type: answer
+        variables: []
+      height: 115
+      id: '1771512057715'
+      position:
+        x: -1067.0782061091577
+        y: -79.68051925703601
+      positionAbsolute:
+        x: -1067.0782061091577
+        y: -79.68051925703601
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: constant
+          operation: set
+          value: 2
+          variable_selector:
+          - conversation
+          - is_waiting_review
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '17716074906270'
+          - result
+          variable_selector:
+          - conversation
+          - ref_id
+          write_mode: over-write
+        selected: false
+        title: Назначение переменной 3
+        type: assigner
+        version: '2'
+      height: 109
+      id: '1771512554213'
+      position:
+        x: -1069.0185368394864
+        y: 322.6939182522543
+      positionAbsolute:
+        x: -1069.0185368394864
+        y: 322.6939182522543
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - v2GnES75q4EHzHLL5+HrIE80UVL9yfdG8bhn61A/6EoC4De6Ha/1NYmRTw/hTD+s
+        desc: 'Подборка качественных отзывов с лучшими откликами с Hugging Face '
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: text-embedding-3-large
+              embedding_provider_name: langgenius/openai/openai
+              vector_weight: 1
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1771500490172'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 'Подборка отзывов с откликами с Hugging Face '
+        type: knowledge-retrieval
+      height: 133
+      id: '1771523079390'
+      position:
+        x: -1189.4755042672803
+        y: 963.1814452952158
+      positionAbsolute:
+        x: -1189.4755042672803
+        y: 963.1814452952158
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The name of the table to query.
+            ja_JP: クエリ対象のテーブル名。
+            pt_BR: The name of the table to query.
+            zh_Hans: The name of the table to query.
+          label:
+            en_US: Table Name
+            ja_JP: テーブル名
+            pt_BR: Table Name
+            zh_Hans: Table Name
+          llm_description: Provide the name of the table you want to query in Supabase.
+          max: null
+          min: null
+          name: table
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Maximum number of rows to return.
+            ja_JP: 返される最大行数。
+            pt_BR: Maximum number of rows to return.
+            zh_Hans: Maximum number of rows to return.
+          label:
+            en_US: Limit
+            ja_JP: 上限
+            pt_BR: Limit
+            zh_Hans: Limit
+          llm_description: Specify how many rows you want to retrieve. Default is
+            10.
+          max: null
+          min: null
+          name: limit
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional filter condition (e.g., 'status=active').
+            ja_JP: オプションのフィルター条件（例：'status=active'）。
+            pt_BR: Optional filter condition (e.g., 'status=active').
+            zh_Hans: Optional filter condition (e.g., 'status=active').
+          label:
+            en_US: Filter
+            ja_JP: フィルター
+            pt_BR: Filter
+            zh_Hans: Filter
+          llm_description: Provide a filter condition if needed. (e.g., 'status=active')
+          max: null
+          min: null
+          name: filter
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          filter: ''
+          limit: ''
+          table: ''
+        plugin_id: langgenius/supabase
+        plugin_unique_identifier: langgenius/supabase:0.1.0@6bdd6f533a5ba5c236c5a3d08a8483176f6d9a749b33181bde6aee1f4b30706e
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=8b1fc37a-15ee-471c-9254-dad7b4c50997&filename=6239d130d5b7cbd43ca28b8fc2c08cccbe1440495aae395a8b8c31f0a086c149.svg
+        provider_id: langgenius/supabase/supabase
+        provider_name: langgenius/supabase/supabase
+        provider_type: builtin
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: Get Review For Grade
+        tool_configurations: {}
+        tool_description: Get rows from a specified table in Supabase.
+        tool_label: Get Rows
+        tool_name: get_rows
+        tool_node_version: '2'
+        tool_parameters:
+          filter:
+            type: mixed
+            value: row_num=1
+          limit:
+            type: constant
+            value: 1
+          table:
+            type: mixed
+            value: detailed_reviews
+        type: tool
+      height: 81
+      id: '1771532873743'
+      position:
+        x: -797.689195176107
+        y: -79.68051925703601
+      positionAbsolute:
+        x: -797.689195176107
+        y: -79.68051925703601
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '  {{#1771545413278.text#}}'
+        selected: false
+        title: Запрос сформированный LLM
+        type: answer
+        variables: []
+      height: 101
+      id: '1771540308102'
+      position:
+        x: -1073.4584239679507
+        y: 208.36255051859865
+      positionAbsolute:
+        x: -1073.4584239679507
+        y: 208.36255051859865
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        selected: false
+        template: "Отзыв: {{ json[0].data[0].review_text }}   \r\nОтвет: {{ json[0].data[0].response_text\
+          \ }}"
+        title: Шаблон
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1771532873743'
+          - json
+          value_type: array[object]
+          variable: json
+      height: 51
+      id: '1771543645525'
+      position:
+        x: -1067.0782061091577
+        y: 56.319814932806366
+      positionAbsolute:
+        x: -1067.0782061091577
+        y: 56.319814932806366
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1771543645525'
+          - output
+        error_strategy: fail-branch
+        model:
+          completion_params: {}
+          mode: chat
+          name: gemini-2.0-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: a17feea8-8547-4d83-b12b-15794a660a86
+          role: system
+          text: Выведи текст отзыва и ответа взятые из {{#1771543645525.output#}}
+            (текст не меняй), а в конце предложи пользователю выбрать оценку от 1
+            до 5 кнопками
+        selected: false
+        title: LLM 3
+        type: llm
+        vision:
+          enabled: false
+      height: 123
+      id: '1771545413278'
+      position:
+        x: -791.1932670339195
+        y: 56.319814932806366
+      positionAbsolute:
+        x: -791.1932670339195
+        y: 56.319814932806366
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The name of the table to insert into.
+            ja_JP: 挿入先のテーブル名。
+            pt_BR: The name of the table to insert into.
+            zh_Hans: The name of the table to insert into.
+          label:
+            en_US: Table Name
+            ja_JP: テーブル名
+            pt_BR: Table Name
+            zh_Hans: Table Name
+          llm_description: Provide the name of the table where you want to insert
+            a new row.
+          max: null
+          min: null
+          name: table
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Data for the new row as a JSON object.
+            ja_JP: 新しい行のデータ（JSON オブジェクト形式）。
+            pt_BR: Data for the new row as a JSON object.
+            zh_Hans: Data for the new row as a JSON object.
+          label:
+            en_US: Row Data
+            ja_JP: 行データ
+            pt_BR: Row Data
+            zh_Hans: Row Data
+          llm_description: Provide the data for the new row in JSON format.
+          max: null
+          min: null
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          data: ''
+          table: ''
+        plugin_id: langgenius/supabase
+        plugin_unique_identifier: langgenius/supabase:0.1.0@6bdd6f533a5ba5c236c5a3d08a8483176f6d9a749b33181bde6aee1f4b30706e
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=8b1fc37a-15ee-471c-9254-dad7b4c50997&filename=6239d130d5b7cbd43ca28b8fc2c08cccbe1440495aae395a8b8c31f0a086c149.svg
+        provider_id: langgenius/supabase/supabase
+        provider_name: langgenius/supabase/supabase
+        provider_type: builtin
+        selected: false
+        title: Запись отклика, сгенерированного LLM
+        tool_configurations: {}
+        tool_description: Create a new row in a specified table in Supabase.
+        tool_label: Create a Row
+        tool_name: create_a_row
+        tool_node_version: '2'
+        tool_parameters:
+          data:
+            type: mixed
+            value: "{\n  \"response_text\": \"{{#1771640426966.safe_text#}}\",\n \
+              \ \"review_id\": {{#conversation.ref_id#}}\n}"
+          table:
+            type: mixed
+            value: user_response
+        type: tool
+      height: 51
+      id: '1771579038180'
+      position:
+        x: 561.4335428289901
+        y: 776.5535348891758
+      positionAbsolute:
+        x: 561.4335428289901
+        y: 776.5535348891758
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The name of the table to query.
+            ja_JP: クエリ対象のテーブル名。
+            pt_BR: The name of the table to query.
+            zh_Hans: The name of the table to query.
+          label:
+            en_US: Table Name
+            ja_JP: テーブル名
+            pt_BR: Table Name
+            zh_Hans: Table Name
+          llm_description: Provide the name of the table you want to query in Supabase.
+          max: null
+          min: null
+          name: table
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Maximum number of rows to return.
+            ja_JP: 返される最大行数。
+            pt_BR: Maximum number of rows to return.
+            zh_Hans: Maximum number of rows to return.
+          label:
+            en_US: Limit
+            ja_JP: 上限
+            pt_BR: Limit
+            zh_Hans: Limit
+          llm_description: Specify how many rows you want to retrieve. Default is
+            10.
+          max: null
+          min: null
+          name: limit
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Optional filter condition (e.g., 'status=active').
+            ja_JP: オプションのフィルター条件（例：'status=active'）。
+            pt_BR: Optional filter condition (e.g., 'status=active').
+            zh_Hans: Optional filter condition (e.g., 'status=active').
+          label:
+            en_US: Filter
+            ja_JP: フィルター
+            pt_BR: Filter
+            zh_Hans: Filter
+          llm_description: Provide a filter condition if needed. (e.g., 'status=active')
+          max: null
+          min: null
+          name: filter
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          filter: ''
+          limit: ''
+          table: ''
+        plugin_id: langgenius/supabase
+        plugin_unique_identifier: langgenius/supabase:0.1.0@6bdd6f533a5ba5c236c5a3d08a8483176f6d9a749b33181bde6aee1f4b30706e
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=8b1fc37a-15ee-471c-9254-dad7b4c50997&filename=6239d130d5b7cbd43ca28b8fc2c08cccbe1440495aae395a8b8c31f0a086c149.svg
+        provider_id: langgenius/supabase/supabase
+        provider_name: langgenius/supabase/supabase
+        provider_type: builtin
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: Load review for respounse
+        tool_configurations: {}
+        tool_description: Get rows from a specified table in Supabase.
+        tool_label: Get Rows
+        tool_name: get_rows
+        tool_node_version: '2'
+        tool_parameters:
+          filter:
+            type: mixed
+            value: row_num=1
+          limit:
+            type: constant
+            value: 1
+          table:
+            type: mixed
+            value: review_responses
+        type: tool
+      height: 81
+      id: '1771582118606'
+      position:
+        x: -1080.5055203894567
+        y: -464.3786411768545
+      positionAbsolute:
+        x: -1080.5055203894567
+        y: -464.3786411768545
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        selected: false
+        template: '{{ json[0].data[0].review_text }}'
+        title: Извлекаем текст отзыва
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1771582118606'
+          - json
+          value_type: array[object]
+          variable: json
+      height: 51
+      id: '1771584432490'
+      position:
+        x: -1073.4584239679507
+        y: -367.24012428266934
+      positionAbsolute:
+        x: -1073.4584239679507
+        y: -367.24012428266934
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771585068690'
+          - result
+          variable_selector:
+          - conversation
+          - ref_id
+          write_mode: over-write
+        - input_type: constant
+          operation: set
+          value: 1
+          variable_selector:
+          - conversation
+          - is_waiting_review
+          write_mode: over-write
+        selected: false
+        title: Назначение переменной 5
+        type: assigner
+        version: '2'
+      height: 109
+      id: '1771584513336'
+      position:
+        x: -804.112975121235
+        y: -367.24012428266934
+      positionAbsolute:
+        x: -804.112975121235
+        y: -367.24012428266934
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(json_input):\n    first_item = json_input[0]\n    target =\
+          \ first_item['data'][0]\n    \n    return {\n        \"result\": int(target['id'])\n\
+          \    }\n"
+        code_language: python3
+        error_strategy: fail-branch
+        outputs:
+          result:
+            children: null
+            type: number
+        selected: false
+        title: Извлекаем id отзыва
+        type: code
+        variables:
+        - value_selector:
+          - '1771582118606'
+          - json
+          value_type: array[object]
+          variable: json_input
+      height: 87
+      id: '1771585068690'
+      position:
+        x: -804.112975121235
+        y: -464.3786411768545
+      positionAbsolute:
+        x: -804.112975121235
+        y: -464.3786411768545
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 'Подготовьте текст отзыва:  {{#1771584432490.output#}}'
+        selected: false
+        title: Вывод текста отзыва
+        type: answer
+        variables: []
+      height: 117
+      id: '1771585969164'
+      position:
+        x: -1069.0185368394864
+        y: -250.39734539488754
+      positionAbsolute:
+        x: -1069.0185368394864
+        y: -250.39734539488754
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: Не удалось загрузить отзыв для обработки
+        selected: false
+        title: Вывод ошибки при загрузке отзыва
+        type: answer
+        variables: []
+      height: 115
+      id: '1771587264837'
+      position:
+        x: -804.112975121235
+        y: -250.39734539488754
+      positionAbsolute:
+        x: -804.112975121235
+        y: -250.39734539488754
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '='
+            id: 172d8467-d1db-431a-88de-b9ed08970228
+            value: '0'
+            varType: number
+            variable_selector:
+            - conversation
+            - is_waiting_review
+          id: 'true'
+          logical_operator: and
+        - case_id: dcf7cc6f-e02b-4349-979d-f7ab7468ac8a
+          conditions:
+          - comparison_operator: '='
+            id: dcb741bf-979d-4f7f-b457-f162a54e78bf
+            value: '1'
+            varType: number
+            variable_selector:
+            - conversation
+            - is_waiting_review
+          id: dcf7cc6f-e02b-4349-979d-f7ab7468ac8a
+          logical_operator: and
+        - case_id: 1b7ef329-4ba3-46ae-9fed-c97ed14b8bac
+          conditions:
+          - comparison_operator: '='
+            id: 242c9e13-2572-47f6-a909-78e41c752c69
+            value: '2'
+            varType: number
+            variable_selector:
+            - conversation
+            - is_waiting_review
+          id: 1b7ef329-4ba3-46ae-9fed-c97ed14b8bac
+          logical_operator: and
+        - case_id: 56f24de8-7090-4f58-8501-ba0ab50f5660
+          conditions:
+          - comparison_operator: '='
+            id: e62958ec-ea11-401a-8697-4f4ff6534635
+            value: '3'
+            varType: number
+            variable_selector:
+            - conversation
+            - is_waiting_review
+          logical_operator: and
+        selected: false
+        title: Стартовый запрос или нет
+        type: if-else
+      height: 267
+      id: '1771587459825'
+      position:
+        x: -1749.983960862953
+        y: 363.41505971964415
+      positionAbsolute:
+        x: -1749.983960862953
+        y: 363.41505971964415
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: b5077889-f60f-46d1-a3cd-c1a3e10cca9d
+            value: REVIEW
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          id: 'true'
+          logical_operator: and
+        - case_id: 4aee4ec3-bafc-45ed-b6b6-a24b65c53f93
+          conditions:
+          - comparison_operator: contains
+            id: f38b2ba7-5df1-4fad-9dcc-d71693ceaad7
+            value: GRADE
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          id: 4aee4ec3-bafc-45ed-b6b6-a24b65c53f93
+          logical_operator: and
+        - case_id: ba531af3-b037-4ca8-a78f-3b45df2d3f73
+          conditions:
+          - comparison_operator: contains
+            id: d0075527-47b4-4d9b-840e-a694c9a708d1
+            value: SUBMIT
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          id: ba531af3-b037-4ca8-a78f-3b45df2d3f73
+          logical_operator: and
+        - case_id: 3071012b-2df5-4421-9ec5-7b15dcaa8380
+          conditions:
+          - comparison_operator: contains
+            id: 1d465a0d-b7e1-4367-aea3-92f5d59bf646
+            value: REGISTER
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          id: 3071012b-2df5-4421-9ec5-7b15dcaa8380
+          logical_operator: and
+        selected: false
+        title: ВЫБОР СТАРТОВОГО ДЕЙСТВИЯ
+        type: if-else
+      height: 267
+      id: '1771587845677'
+      position:
+        x: -1445.0153522622982
+        y: 195.19208344004755
+      positionAbsolute:
+        x: -1445.0153522622982
+        y: 195.19208344004755
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_strategy: fail-branch
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The name of the table to insert into.
+            ja_JP: 挿入先のテーブル名。
+            pt_BR: The name of the table to insert into.
+            zh_Hans: The name of the table to insert into.
+          label:
+            en_US: Table Name
+            ja_JP: テーブル名
+            pt_BR: Table Name
+            zh_Hans: Table Name
+          llm_description: Provide the name of the table where you want to insert
+            a new row.
+          max: null
+          min: null
+          name: table
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Data for the new row as a JSON object.
+            ja_JP: 新しい行のデータ（JSON オブジェクト形式）。
+            pt_BR: Data for the new row as a JSON object.
+            zh_Hans: Data for the new row as a JSON object.
+          label:
+            en_US: Row Data
+            ja_JP: 行データ
+            pt_BR: Row Data
+            zh_Hans: Row Data
+          llm_description: Provide the data for the new row in JSON format.
+          max: null
+          min: null
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          data: ''
+          table: ''
+        plugin_id: langgenius/supabase
+        plugin_unique_identifier: langgenius/supabase:0.1.0@6bdd6f533a5ba5c236c5a3d08a8483176f6d9a749b33181bde6aee1f4b30706e
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=8b1fc37a-15ee-471c-9254-dad7b4c50997&filename=6239d130d5b7cbd43ca28b8fc2c08cccbe1440495aae395a8b8c31f0a086c149.svg
+        provider_id: langgenius/supabase/supabase
+        provider_name: langgenius/supabase/supabase
+        provider_type: builtin
+        selected: false
+        title: Запись нового отклика
+        tool_configurations: {}
+        tool_description: Create a new row in a specified table in Supabase.
+        tool_label: Create a Row
+        tool_name: create_a_row
+        tool_node_version: '2'
+        tool_parameters:
+          data:
+            type: mixed
+            value: "{\n  \"response_text\": \"{{#sys.query#}}\",\n  \"review_id\"\
+              : {{#conversation.ref_id#}}\n}"
+          table:
+            type: mixed
+            value: user_response
+        type: tool
+      height: 87
+      id: '1771588411124'
+      position:
+        x: -1344.5942264370865
+        y: 1336.188433803698
+      positionAbsolute:
+        x: -1344.5942264370865
+        y: 1336.188433803698
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: Ваш отклик успешно опубликован!
+        selected: false
+        title: Успех
+        type: answer
+        variables: []
+      height: 99
+      id: '1771588601569'
+      position:
+        x: -1073.4584239679507
+        y: 1336.188433803698
+      positionAbsolute:
+        x: -1073.4584239679507
+        y: 1336.188433803698
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: Произошла ошибка при публикации Вашего отклика! Повторите попытку
+          позднее. {{#conversation.ref_id#}} ------- {{#sys.query#}}
+        selected: false
+        title: Ошибка
+        type: answer
+        variables: []
+      height: 153
+      id: '1771588646842'
+      position:
+        x: -791.1932670339195
+        y: 1336.188433803698
+      positionAbsolute:
+        x: -791.1932670339195
+        y: 1336.188433803698
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(json_input):\n    first_item = json_input[0]\n    data = first_item['data'][0]\n\
+          \    \n    review_text = data.get('review_text', 'Нет текста отзыва')\n\
+          \    response_text = data.get('response_text', 'Нет ответа')\n    \n   \
+          \ # Генерация звезд: 1 -> ⭐, 4 -> ⭐⭐⭐⭐\n    star_rows = [f\"{i} = {'⭐' *\
+          \ i}\" for i in range(1, 6)]\n    stars = \"\\n\".join(star_rows)\n    \n\
+          \    # Собираем итоговую строку\n    final_text = (\n        f\"\\nОценка:\
+          \ \\n{stars}\\n\\n\"\n        f\"Отзыв: {review_text}\\n\\n\"\n        f\"\
+          Оцениваемый отклик: {response_text}\"\n    )\n    \n    return {\n     \
+          \   \"result\": final_text\n    }"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: Обработка вывода в случае отказа LLM
+        type: code
+        variables:
+        - value_selector:
+          - '1771532873743'
+          - json
+          value_type: array[object]
+          variable: json_input
+      height: 51
+      id: '1771590062488'
+      position:
+        x: -797.689195176107
+        y: 208.36255051859865
+      positionAbsolute:
+        x: -797.689195176107
+        y: 208.36255051859865
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1771590062488.result#}}'
+        selected: false
+        title: Запрос сформированный по дефолту
+        type: answer
+        variables: []
+      height: 101
+      id: '1771590117494'
+      position:
+        x: -779.8831992272947
+        y: 315.72951374588536
+      positionAbsolute:
+        x: -779.8831992272947
+        y: 315.72951374588536
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_strategy: fail-branch
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The name of the table to insert into.
+            ja_JP: 挿入先のテーブル名。
+            pt_BR: The name of the table to insert into.
+            zh_Hans: The name of the table to insert into.
+          label:
+            en_US: Table Name
+            ja_JP: テーブル名
+            pt_BR: Table Name
+            zh_Hans: Table Name
+          llm_description: Provide the name of the table where you want to insert
+            a new row.
+          max: null
+          min: null
+          name: table
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Data for the new row as a JSON object.
+            ja_JP: 新しい行のデータ（JSON オブジェクト形式）。
+            pt_BR: Data for the new row as a JSON object.
+            zh_Hans: Data for the new row as a JSON object.
+          label:
+            en_US: Row Data
+            ja_JP: 行データ
+            pt_BR: Row Data
+            zh_Hans: Row Data
+          llm_description: Provide the data for the new row in JSON format.
+          max: null
+          min: null
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          data: ''
+          table: ''
+        plugin_id: langgenius/supabase
+        plugin_unique_identifier: langgenius/supabase:0.1.0@6bdd6f533a5ba5c236c5a3d08a8483176f6d9a749b33181bde6aee1f4b30706e
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=8b1fc37a-15ee-471c-9254-dad7b4c50997&filename=6239d130d5b7cbd43ca28b8fc2c08cccbe1440495aae395a8b8c31f0a086c149.svg
+        provider_id: langgenius/supabase/supabase
+        provider_name: langgenius/supabase/supabase
+        provider_type: builtin
+        selected: false
+        title: Запись оценки отклика
+        tool_configurations: {}
+        tool_description: Create a new row in a specified table in Supabase.
+        tool_label: Create a Row
+        tool_name: create_a_row
+        tool_node_version: '2'
+        tool_parameters:
+          data:
+            type: mixed
+            value: "{\n  \"grade\": {{#1771592545218.result#}},\n  \"resp_id\": {{#conversation.ref_id#}}\n\
+              }"
+          table:
+            type: mixed
+            value: resp_grade
+        type: tool
+      height: 87
+      id: '1771591884618'
+      position:
+        x: -1354.5725815222422
+        y: 1552.8843437198545
+      positionAbsolute:
+        x: -1354.5725815222422
+        y: 1552.8843437198545
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: Ваш оценка успешно засчитана!
+        selected: false
+        title: Успех
+        type: answer
+        variables: []
+      height: 99
+      id: '17715921116970'
+      position:
+        x: -1080.5055203894567
+        y: 1552.8843437198545
+      positionAbsolute:
+        x: -1080.5055203894567
+        y: 1552.8843437198545
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: Произошла ошибка при проставлении оценки отклика! Повторите попытку
+          позднее. {{#conversation.ref_id#}} ------- {{#sys.query#}}
+        selected: false
+        title: Ошибка
+        type: answer
+        variables: []
+      height: 153
+      id: '17715921339240'
+      position:
+        x: -791.1932670339195
+        y: 1552.8843437198545
+      positionAbsolute:
+        x: -791.1932670339195
+        y: 1552.8843437198545
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\ndef main(value_str: str):\n    value = int(value_str)\n    final_value\
+          \ = max(0, min(value, 5))\n\n    return {\n        \"result\": final_value\n\
+          \    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: number
+        selected: false
+        title: Проверка оценки
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: value_str
+      height: 51
+      id: '1771592545218'
+      position:
+        x: -1626.2290073733366
+        y: 1552.8843437198545
+      positionAbsolute:
+        x: -1626.2290073733366
+        y: 1552.8843437198545
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(json_input):\n    first_item = json_input[0]\n    target =\
+          \ first_item['data'][0]\n    \n    return {\n        \"result\": int(target['id'])\n\
+          \    }\n"
+        code_language: python3
+        error_strategy: fail-branch
+        outputs:
+          result:
+            children: null
+            type: number
+        selected: false
+        title: Извлекаем id отзыва (1)
+        type: code
+        variables:
+        - value_selector:
+          - '1771532873743'
+          - json
+          value_type: array[object]
+          variable: json_input
+      height: 87
+      id: '17716074906270'
+      position:
+        x: -531.5413184701949
+        y: -79.68051925703601
+      positionAbsolute:
+        x: -531.5413184701949
+        y: -79.68051925703601
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: Пожалуйста зарегистрируйте Ваш новый отзыв
+        selected: false
+        title: Регистрация нового отзыва
+        type: answer
+        variables: []
+      height: 115
+      id: '1771610176095'
+      position:
+        x: -1073.4584239679507
+        y: 492.75598409470297
+      positionAbsolute:
+        x: -1073.4584239679507
+        y: 492.75598409470297
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: constant
+          operation: set
+          value: 3
+          variable_selector:
+          - conversation
+          - is_waiting_review
+          write_mode: over-write
+        selected: false
+        title: Назначение переменной
+        type: assigner
+        version: '2'
+      height: 83
+      id: '1771610683564'
+      position:
+        x: -797.689195176107
+        y: 492.75598409470297
+      positionAbsolute:
+        x: -797.689195176107
+        y: 492.75598409470297
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        break_conditions:
+        - comparison_operator: '>'
+          id: 7fe01c8b-1bb7-40e6-81ea-f2ee867fdb73
+          value: '5'
+          varType: number
+          variable_selector:
+          - conversation
+          - last_llm_grade
+        error_handle_mode: terminated
+        height: 245
+        logical_operator: and
+        loop_count: 2
+        loop_variables:
+        - id: 5da7a7f8-d113-47fa-ab26-a4e538411d0f
+          label: final_response
+          value:
+          - sys
+          - query
+          value_type: variable
+          var_type: string
+        selected: false
+        start_node_id: 1771620445068start
+        title: Цикл генерации отклика на отзыв
+        type: loop
+        width: 1505
+      height: 245
+      id: '1771620445068'
+      position:
+        x: -901.9414566224393
+        y: 944.8840485852218
+      positionAbsolute:
+        x: -901.9414566224393
+        y: 944.8840485852218
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1505
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1771620445068start
+      parentId: '1771620445068'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: -877.9414566224393
+        y: 1012.8840485852218
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1771523079390'
+          - result
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771620445068'
+        model:
+          completion_params: {}
+          mode: chat
+          name: gpt-5-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: f622bf15-9e1e-4db0-8dd3-0a0876bc0e44
+          role: system
+          text: 'Ты — помощник по ответам на отзывы. Тебе предоставлен контекст из
+            базы знаний с примерами идеальных ответов. Используй их как образец стиля
+            и логики.
+
+            Контекст из базы: {{#context#}}
+
+            Отзыв пользователя: {{#sys.query#}}
+
+            Напиши вежливый ответ в стиле найденных примеров (контекст из базы).'
+        selected: false
+        title: LLM для написания отклика на отзыв
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1771621188233'
+      parentId: '1771620445068'
+      position:
+        x: 104.76023389627653
+        y: 103.979191284531
+      positionAbsolute:
+        x: -797.1812227261628
+        y: 1048.8632398697528
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1771523079390'
+          - result
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771620445068'
+        model:
+          completion_params: {}
+          mode: chat
+          name: gpt-5-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 07c1cfdf-778a-4508-a918-9d25899a6453
+          role: system
+          text: "Ты — эксперт-корректор. Твоя задача — оценить качество сгенерированного\
+            \ отклика на отзыв.\nСравни текст отклика из переменной {{ {{#1771621188233.text#}}\
+            \ }} с примерами из контекста {{ {{#context#}} }} на соответствие исходному\
+            \ отзыву {{ {{#sys.query#}} }}.\nКритерии:\nСоответствует ли отклик на\
+            \ отзыв тональности?\nНет ли в нем фактических ошибок?\nНе выглядит ли\
+            \ он слишком «машинным»?\nПрисвой числовую оценку (score) от 1 до 10,\
+            \ где:\n1-3: Низкокачественный отклик на отзыв со слабой лексикой.\n4-6:\
+            \ Нейтральный или смешанный отклик на отзыв, есть ли конструктивные пояснения.\n\
+            7-8: Качественный отклик на отзыв.\n9-10: Превосходный отклик на отзыв.\n\
+            Ответь должен быть в формате JSON: \n{ \n\"score\": (число от 1 до 10),\n\
+            \"reason\": \"краткое обоснование на русском языке\"\n}"
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              reason:
+                type: string
+              score:
+                type: number
+            required:
+            - score
+            type: object
+        structured_output_enabled: true
+        title: LLM as Judge
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1771621467437'
+      parentId: '1771620445068'
+      position:
+        x: 405.06371065672533
+        y: 65
+      positionAbsolute:
+        x: -496.877745965714
+        y: 1009.8840485852218
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "\ndef main(json_input):\n    value_str = json_input.get('score', 0)\n\
+          \    value = int(value_str)\n    final_value = max(0, min(value, 10))\n\
+          \    \n    return {\n        \"grade\": final_value\n    }"
+        code_language: python3
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771620445068'
+        outputs:
+          grade:
+            children: null
+            type: number
+        selected: false
+        title: Извлекаем оценку
+        type: code
+        variables:
+        - value_selector:
+          - '1771621467437'
+          - structured_output
+          value_type: object
+          variable: json_input
+      height: 51
+      id: '1771621806395'
+      parentId: '1771620445068'
+      position:
+        x: 669.8365530754671
+        y: 65
+      positionAbsolute:
+        x: -232.1049035469722
+        y: 1009.8840485852218
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '>'
+            id: 361b2470-27db-4497-9666-d51e974ac741
+            numberVarType: variable
+            value: '{{#conversation.last_llm_grade#}}'
+            varType: number
+            variable_selector:
+            - '1771621806395'
+            - grade
+          id: 'true'
+          logical_operator: and
+        - case_id: 365eca61-dc2c-4a96-aa91-f446bbef1b28
+          conditions: []
+          id: 365eca61-dc2c-4a96-aa91-f446bbef1b28
+          logical_operator: and
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1771620445068'
+        selected: false
+        title: Отбор лучшего отклика
+        type: if-else
+      height: 147
+      id: '1771626594758'
+      parentId: '1771620445068'
+      position:
+        x: 929.4345190186363
+        y: 65
+      positionAbsolute:
+        x: 27.493062396196933
+        y: 1009.8840485852218
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771621188233'
+          - text
+          variable_selector:
+          - '1771620445068'
+          - final_response
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771621806395'
+          - grade
+          variable_selector:
+          - conversation
+          - last_llm_grade
+          write_mode: over-write
+        loop_id: '1771620445068'
+        selected: false
+        title: Сохраняем лучший результат
+        type: assigner
+        version: '2'
+      height: 109
+      id: '1771626603571'
+      parentId: '1771620445068'
+      position:
+        x: 1202.3062278762295
+        y: 95.13212080689641
+      positionAbsolute:
+        x: 300.3647712537902
+        y: 1040.0161693921182
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        answer: "Ваш отзыв был обработан и был записан в базу данных вместе с генерированным\
+          \ откликом:\n {{#1771620445068.final_response#}}"
+        selected: false
+        title: Ответ 11
+        type: answer
+        variables: []
+      height: 149
+      id: '1771629145084'
+      position:
+        x: 857.9963914213952
+        y: 776.5535348891758
+      positionAbsolute:
+        x: 857.9963914213952
+        y: 776.5535348891758
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The name of the table to insert into.
+            ja_JP: 挿入先のテーブル名。
+            pt_BR: The name of the table to insert into.
+            zh_Hans: The name of the table to insert into.
+          label:
+            en_US: Table Name
+            ja_JP: テーブル名
+            pt_BR: Table Name
+            zh_Hans: Table Name
+          llm_description: Provide the name of the table where you want to insert
+            a new row.
+          max: null
+          min: null
+          name: table
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Data for the new row as a JSON object.
+            ja_JP: 新しい行のデータ（JSON オブジェクト形式）。
+            pt_BR: Data for the new row as a JSON object.
+            zh_Hans: Data for the new row as a JSON object.
+          label:
+            en_US: Row Data
+            ja_JP: 行データ
+            pt_BR: Row Data
+            zh_Hans: Row Data
+          llm_description: Provide the data for the new row in JSON format.
+          max: null
+          min: null
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          data: ''
+          table: ''
+        plugin_id: langgenius/supabase
+        plugin_unique_identifier: langgenius/supabase:0.1.0@6bdd6f533a5ba5c236c5a3d08a8483176f6d9a749b33181bde6aee1f4b30706e
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=8b1fc37a-15ee-471c-9254-dad7b4c50997&filename=6239d130d5b7cbd43ca28b8fc2c08cccbe1440495aae395a8b8c31f0a086c149.svg
+        provider_id: langgenius/supabase/supabase
+        provider_name: langgenius/supabase/supabase
+        provider_type: builtin
+        selected: false
+        title: Запись нового отзыва
+        tool_configurations: {}
+        tool_description: Create a new row in a specified table in Supabase.
+        tool_label: Create a Row
+        tool_name: create_a_row
+        tool_node_version: '2'
+        tool_parameters:
+          data:
+            type: mixed
+            value: "{\n  \"review_text\": \"{{#sys.query#}}\",\n  \"appraisal\": {{#1771631636468.grade#}},\n\
+              \  \"owner\": \"{{#sys.user_id#}}\"\n}"
+          table:
+            type: mixed
+            value: user_review
+        type: tool
+      height: 51
+      id: '1771629376900'
+      position:
+        x: -606.2288775147132
+        y: 711.0461865303625
+      positionAbsolute:
+        x: -606.2288775147132
+        y: 711.0461865303625
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        error_strategy: fail-branch
+        model:
+          completion_params: {}
+          mode: chat
+          name: gpt-5-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: dbe05409-c5ca-4aea-9b4a-a101ee07f356
+          role: system
+          text: "Роль: Ты — эксперт-аналитик по работе с клиентами. Твоя задача —\
+            \ объективно оценить тональность и качество отзыва.\nВходные данные: Тебе\
+            \ будет предоставлен текст отзыва клиента.\nТвои задачи:\nПроанализируй\
+            \ эмоциональный окрас текста.\nПрисвой числовую оценку (score) от 1 до\
+            \ 10, где:\n1-3: Резко негативный отзыв, гнев, оскорбления.\n4-6: Нейтральный\
+            \ или смешанный отзыв, есть конструктивная критика.\n7-8: Положительный\
+            \ отзыв.\n9-10: Восторженный отзыв, лояльный клиент.\nВ поле reason кратко\
+            \ (одним предложением) объясни, почему поставлена такая оценка (укажи\
+            \ ключевые триггеры или эмоции).\nПравила вывода:\nОтветь должен быть\
+            \ в формате JSON: \n{ \n\"score\": (число от 1 до 10),\n\"reason\": \"\
+            краткое обоснование на русском языке\"\n}."
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              reason:
+                type: string
+              score:
+                type: number
+            required:
+            - score
+            type: object
+        structured_output_enabled: true
+        title: Оценка тональности отзыва
+        type: llm
+        vision:
+          enabled: false
+      height: 123
+      id: '1771631196224'
+      position:
+        x: -1205.6400186392602
+        y: 711.0461865303625
+      positionAbsolute:
+        x: -1205.6400186392602
+        y: 711.0461865303625
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(json_input):\n    if json_input is None:\n        return {\"\
+          grade\": 5}\n    try:\n        value_str = json_input.get('score', 0)\n\
+          \        value = int(value_str)\n        final_value = max(0, min(value,\
+          \ 10))\n    except (ValueError, TypeError, AttributeError):\n        final_value\
+          \ = 5\n\n    return {\n        \"grade\": final_value\n    }"
+        code_language: python3
+        outputs:
+          grade:
+            children: null
+            type: number
+        selected: false
+        title: Извлекаем оценку тональности
+        type: code
+        variables:
+        - value_selector:
+          - '1771631196224'
+          - structured_output
+          value_type: object
+          variable: json_input
+      height: 51
+      id: '1771631636468'
+      position:
+        x: -924.5332321583672
+        y: 711.0461865303625
+      positionAbsolute:
+        x: -924.5332321583672
+        y: 711.0461865303625
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(json_input):\n    try:\n        first_wrapper = json_input[0]\n\
+          \        data_list = first_wrapper.get('data', [])\n        new_id = data_list[0].get('id')\n\
+          \    except (KeyError, IndexError, TypeError):\n        new_id = 0\n   \
+          \     \n    return {\n        \"new_record_id\": new_id\n    }"
+        code_language: python3
+        outputs:
+          new_record_id:
+            children: null
+            type: number
+        selected: false
+        title: Извлечь ID новой записи
+        type: code
+        variables:
+        - value_selector:
+          - '1771629376900'
+          - json
+          value_type: array[object]
+          variable: json_input
+      height: 51
+      id: '1771638767582'
+      position:
+        x: -340.93781730521164
+        y: 711.0461865303625
+      positionAbsolute:
+        x: -340.93781730521164
+        y: 711.0461865303625
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1771638767582'
+          - new_record_id
+          variable_selector:
+          - conversation
+          - ref_id
+          write_mode: over-write
+        selected: false
+        title: Назначение переменной 5
+        type: assigner
+        version: '2'
+      height: 83
+      id: '1771639397037'
+      position:
+        x: -866.5190626198877
+        y: 812.5991964865591
+      positionAbsolute:
+        x: -866.5190626198877
+        y: 812.5991964865591
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(text_input):\n    safe_text = text_input.replace('\\n', '\\\
+          \\n').replace('\\r', '')\n    \n    return {\n        \"safe_text\": safe_text\n\
+          \    }"
+        code_language: python3
+        outputs:
+          safe_text:
+            children: null
+            type: string
+        selected: false
+        title: Очистка отклика от экран символов
+        type: code
+        variables:
+        - value_selector:
+          - '1771620445068'
+          - final_response
+          value_type: string
+          variable: text_input
+      height: 51
+      id: '1771640426966'
+      position:
+        x: 275.8850019745531
+        y: 776.5535348891758
+      positionAbsolute:
+        x: 275.8850019745531
+        y: 776.5535348891758
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: constant
+          operation: set
+          value: 0
+          variable_selector:
+          - conversation
+          - is_waiting_review
+          write_mode: over-write
+        selected: false
+        title: Назначение переменной 6
+        type: assigner
+        version: '2'
+      height: 83
+      id: '1771664686274'
+      position:
+        x: 1159.9963914213952
+        y: 776.5535348891758
+      positionAbsolute:
+        x: 1159.9963914213952
+        y: 776.5535348891758
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: constant
+          operation: set
+          value: 0
+          variable_selector:
+          - conversation
+          - is_waiting_review
+          write_mode: over-write
+        selected: false
+        title: Назначение переменной 7
+        type: assigner
+        version: '2'
+      height: 83
+      id: '1771664721284'
+      position:
+        x: -512.9707696469636
+        y: 1336.188433803698
+      positionAbsolute:
+        x: -512.9707696469636
+        y: 1336.188433803698
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        items:
+        - input_type: constant
+          operation: set
+          value: 0
+          variable_selector:
+          - conversation
+          - is_waiting_review
+          write_mode: over-write
+        selected: false
+        title: Назначение переменной 8
+        type: assigner
+        version: '2'
+      height: 83
+      id: '1771664771511'
+      position:
+        x: -502.11297512123497
+        y: 1552.8843437198545
+      positionAbsolute:
+        x: -502.11297512123497
+        y: 1552.8843437198545
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 574.0803729740171
+      y: -821.8639210429671
+      zoom: 1.000000000000003
+  rag_pipeline_variables: []
